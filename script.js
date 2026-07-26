@@ -1,10 +1,10 @@
-const CONTACT_EMAIL = "hello@crossph.com";
+﻿const CONTACT_EMAIL = "hello@crossph.com";
 
-const header = document.querySelector<HTMLElement>("[data-header]");
-const menuToggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
-const navigation = document.querySelector<HTMLElement>("[data-nav]");
+const header = document.querySelector("[data-header]");
+const menuToggle = document.querySelector("[data-menu-toggle]");
+const navigation = document.querySelector("[data-nav]");
 
-function closeMenu(): void {
+function closeMenu() {
   menuToggle?.setAttribute("aria-expanded", "false");
   navigation?.classList.remove("is-open");
   document.body.classList.remove("menu-open");
@@ -26,7 +26,7 @@ window.addEventListener("keydown", (event) => {
   }
 });
 
-function updateScrollState(): void {
+function updateScrollState() {
   const scrollable = document.documentElement.scrollHeight - window.innerHeight;
   const progress = scrollable > 0 ? window.scrollY / scrollable : 0;
   document.documentElement.style.setProperty("--scroll-progress", String(Math.min(1, Math.max(0, progress))));
@@ -36,7 +36,7 @@ function updateScrollState(): void {
 updateScrollState();
 window.addEventListener("scroll", updateScrollState, { passive: true });
 
-const revealElements = document.querySelectorAll<HTMLElement>(".reveal");
+const revealElements = document.querySelectorAll(".reveal");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (prefersReducedMotion || !("IntersectionObserver" in window)) {
@@ -56,12 +56,12 @@ if (prefersReducedMotion || !("IntersectionObserver" in window)) {
   revealElements.forEach((element) => revealObserver.observe(element));
 }
 
-document.querySelectorAll<HTMLElement>("[data-year]").forEach((element) => {
+document.querySelectorAll("[data-year]").forEach((element) => {
   element.textContent = String(new Date().getFullYear());
 });
 
-const contactForm = document.querySelector<HTMLFormElement>("[data-contact-form]");
-const formNote = document.querySelector<HTMLElement>("[data-form-note]");
+const contactForm = document.querySelector("[data-contact-form]");
+const formNote = document.querySelector("[data-form-note]");
 
 contactForm?.addEventListener("submit", (event) => {
   event.preventDefault();

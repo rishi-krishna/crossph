@@ -1,4 +1,4 @@
-# CrossPoint Holdings
+﻿# CrossPoint Holdings
 
 Static company website for **CrossPoint Holdings** and its education company, **CrossPoint Educators**.
 
@@ -13,33 +13,18 @@ CrossPoint Educators supports undergraduate, master's, PhD, and DBA applicants t
 
 - Semantic HTML
 - Handcrafted responsive CSS
-- TypeScript
-- Vite
+- JavaScript
 
 ## Local development
 
-```bash
-npm install
-npm run dev
-```
+Open `index.html` directly, or serve the repository with any static file server.
 
-Vite prints the local URL in the terminal. Open `/` for Holdings and `/educators.html` for Educators.
+## GitHub Pages
 
-## Production build
-
-```bash
-npm run build
-npm run preview
-```
-
-The production-ready static site is written to `dist/`. Vite uses relative asset URLs so the output works with the repository's GitHub Pages configuration and the `crossph.com` custom domain.
+Configure Pages to deploy from the `main` branch and the repository root. No build step or GitHub Actions workflow is required.
 
 ## Contact configuration
 
-The public contact address is `hello@crossph.com`. To change it, update the contact links in the HTML pages and `CONTACT_EMAIL` in `src/main.ts`.
+The public contact address is `hello@crossph.com`. To change it, update the contact links in the HTML pages and `CONTACT_EMAIL` in `script.js`.
 
 The contact form does not store or transmit information to a server. It opens the visitor's default email application with a prefilled message.
-
-## Deployment
-
-GitHub Pages should build from the repository's configured workflow or from the generated `dist/` directory. Keep `CNAME` at the repository root so the custom domain remains associated with the project.
