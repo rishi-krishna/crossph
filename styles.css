@@ -151,7 +151,7 @@ button { color: inherit; }
   min-height:760px;
   background:
     linear-gradient(180deg,rgba(23,58,52,.08),rgba(23,58,52,.3)),
-    url("https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=88") center/cover;
+    url("images/holdings-hero.jpg") center/cover;
   filter:saturate(.74) sepia(.1);
 }
 .venture-panel { padding:clamp(3rem,6vw,6.5rem); display:flex; flex-direction:column; justify-content:space-between; }
@@ -195,7 +195,7 @@ button { color: inherit; }
 .footer-brand { color:var(--white); }
 
 .educator-hero { background:var(--green); }
-.educator-photo { position:absolute; inset:0; background:url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2000&q=88") center 42%/cover; transform:scale(1.025); animation:photo-settle 1.8s var(--ease) both; }
+.educator-photo { position:absolute; inset:0; background:url("images/educators-hero.jpg") center 42%/cover; transform:scale(1.025); animation:photo-settle 1.8s var(--ease) both; }
 @keyframes photo-settle { from { transform:scale(1.1); } to { transform:scale(1.025); } }
 .educator-overlay { position:absolute; inset:0; background:linear-gradient(90deg,rgba(13,42,37,.97) 0%,rgba(13,42,37,.83) 42%,rgba(13,42,37,.2) 75%),linear-gradient(0deg,rgba(13,42,37,.68),transparent 50%); }
 .educator-hero-content { position:relative; z-index:2; min-height:100svh; padding:clamp(9rem,17vh,13rem) var(--page-pad) 4rem; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
