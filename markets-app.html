@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./markets-app.css" />
+  <link rel="stylesheet" href="./markets-app.css?v=17" />
 </head>
 <body>
   <div class="platform" data-platform>
@@ -94,8 +94,8 @@
           <button class="draw-chip" type="button" data-drawing-tool="range">Range</button>
           <button class="draw-chip" type="button" data-drawing-tool="text">Text</button>
         </div>
-        <div class="chart-layout">
-          <aside class="tool-rail" aria-label="Drawing tools"><button class="is-active" type="button" data-drawing-tool="cursor">Cursor</button><button type="button" data-drawing-tool="trend">Trend</button><button type="button" data-drawing-tool="horizontal">H-Line</button><button type="button" data-drawing-tool="box">Box</button><button type="button" data-drawing-tool="text">Text</button><button type="button" data-drawing-tool="range">Range</button><button type="button" data-drawing-tool="bullflag">Bull flag</button><button type="button" data-drawing-tool="breakout">Breakout</button><button type="button" data-drawing-tool="support">Support</button><button type="button" data-drawing-tool="resistance">Resistance</button><button type="button" data-drawing-tool="headshoulders">H&S</button><button type="button" data-drawing-tool="doubletop">Dbl top</button></aside>
+        <div class="chart-layout tools-collapsed">
+          <aside class="tool-rail" aria-label="More drawing tools"><button type="button" data-drawing-tool="bullflag">Bull flag</button><button type="button" data-drawing-tool="breakout">Breakout</button><button type="button" data-drawing-tool="support">Support</button><button type="button" data-drawing-tool="resistance">Resistance</button><button type="button" data-drawing-tool="headshoulders">H&S</button><button type="button" data-drawing-tool="doubletop">Dbl top</button></aside>
           <div class="big-chart tv-chart-shell">
             <div class="chart-title"><span data-chart-symbol>NVDA</span><strong data-chart-price>184.72</strong><b data-chart-change>+2.18%</b></div>
             <div class="chart-badges"><span>OHLC</span><span>Volume</span><span>Crosshair</span><span>Zoom / pan</span><span>Static sample data</span></div><a class="chart-credit" href="https://www.tradingview.com/" target="_blank" rel="noopener">Charts powered by TradingView Lightweight Charts</a>
@@ -164,6 +164,6 @@ signal = trend and volume_ok ? "WATCH" : "WAIT"</code></pre><div class="console"
     </main>
   </div>
   <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js" defer></script>
-  <script src="./markets-app.js" defer></script>
+  <script src="./markets-app.js?v=17" defer></script>
 </body>
 </html>
