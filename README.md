@@ -1,4 +1,4 @@
-﻿# CrossPoint Holdings
+# CrossPoint Holdings
 
 Static company website for **CrossPoint Holdings** and its education company, **CrossPoint Educators**.
 
@@ -6,6 +6,7 @@ Static company website for **CrossPoint Holdings** and its education company, **
 
 - `/` - CrossPoint Holdings parent-company homepage
 - `/educators.html` - CrossPoint Educators U.S. university admissions page
+- `/markets.html` - CrossPoint Markets static market analytics product page
 
 CrossPoint Educators supports undergraduate, master's, PhD, and DBA applicants through profile evaluation, university shortlisting, application strategy, written materials, interviews, funding guidance, visa preparation, and enrollment transition.
 
@@ -20,6 +21,8 @@ CrossPoint Educators supports undergraduate, master's, PhD, and DBA applicants t
 Open `index.html` directly, or serve the repository with any static file server.
 
 Hero images are stored in `images/` so the pages render locally and on GitHub Pages without depending on remote hotlinks. The current photography is sourced from Unsplash.
+
+CrossPoint Markets is static in this version and uses backend-ready HTML attributes for future API integration.
 
 ## GitHub Pages
 
