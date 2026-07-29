@@ -80,6 +80,7 @@ let liveRunning = true;
 let liveTimer;
 let activeDrawingTool = "cursor";
 let pendingPoint = null;
+let dragDrawing = null;
 
 const chartContainer = document.querySelector("[data-lightweight-chart]");
 const chartFallback = document.querySelector("[data-chart-fallback]");
@@ -225,14 +226,19 @@ document.querySelector("[data-live-toggle]")?.addEventListener("click", (event) 
 document.querySelector("[data-toggle-grid]")?.addEventListener("click", (event) => { gridVisible = !gridVisible; event.currentTarget.setAttribute("aria-pressed", String(gridVisible)); chartShell?.classList.toggle("no-grid", !gridVisible); marketChart?.applyOptions({ grid: { vertLines: { color: gridVisible ? "rgba(148,163,184,.11)" : "rgba(148,163,184,0)" }, horzLines: { color: gridVisible ? "rgba(148,163,184,.11)" : "rgba(148,163,184,0)" } } }); });
 
 function addSvg(tag, attrs) { const el = document.createElementNS("http://www.w3.org/2000/svg", tag); Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value)); drawingLayer?.appendChild(el); return el; }
+function setSvgAttrs(el, attrs) { Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value)); }
+function boxAttrs(a, p) { return { x: Math.min(a.x, p.x), y: Math.min(a.y, p.y), width: Math.abs(p.x - a.x), height: Math.abs(p.y - a.y) }; }
+function addBoxHandles(attrs) {
+  [[attrs.x, attrs.y], [attrs.x + attrs.width, attrs.y], [attrs.x + attrs.width, attrs.y + attrs.height], [attrs.x, attrs.y + attrs.height]].forEach(([cx, cy]) => addSvg("circle", { class: "draw-handle", cx, cy, r: 5 }));
+}
 function pointFromEvent(event) {
   const rect = drawingLayer.getBoundingClientRect();
   const x = Math.max(0, Math.min(1000, ((event.clientX - rect.left) / rect.width) * 1000));
   const y = Math.max(0, Math.min(560, ((event.clientY - rect.top) / rect.height) * 560));
   return { x: round(x), y: round(y) };
 }
-function clearDrawings(resetTool = true) { drawingLayer?.replaceChildren(); pendingPoint = null; if (resetTool) setDrawingTool("cursor"); }
-function setDrawingTool(tool) { activeDrawingTool = tool; pendingPoint = null; drawingLayer?.querySelectorAll(".draw-anchor").forEach((anchor) => anchor.remove()); chartShell?.classList.toggle("drawing-active", tool !== "cursor"); document.querySelectorAll("[data-drawing-tool]").forEach((button) => button.classList.toggle("is-active", button.dataset.drawingTool === tool)); }
+function clearDrawings(resetTool = true) { drawingLayer?.replaceChildren(); pendingPoint = null; dragDrawing = null; if (resetTool) setDrawingTool("cursor"); }
+function setDrawingTool(tool) { activeDrawingTool = tool; pendingPoint = null; dragDrawing = null; drawingLayer?.querySelectorAll(".draw-anchor,.draw-preview").forEach((anchor) => anchor.remove()); chartShell?.classList.toggle("drawing-active", tool !== "cursor"); document.querySelectorAll("[data-drawing-tool]").forEach((button) => button.classList.toggle("is-active", button.dataset.drawingTool === tool)); }
 
 document.querySelectorAll("[data-drawing-tool]").forEach((button) => button.addEventListener("click", () => setDrawingTool(button.dataset.drawingTool)));
 document.querySelector("[data-drawing-clear]")?.addEventListener("click", () => clearDrawings());
@@ -240,13 +246,19 @@ document.querySelector("[data-drawing-clear]")?.addEventListener("click", () => 
 drawingLayer?.addEventListener("pointerdown", (event) => {
   if (activeDrawingTool === "cursor") return;
   event.preventDefault();
+  drawingLayer.setPointerCapture?.(event.pointerId);
   const p = pointFromEvent(event);
   if (activeDrawingTool === "horizontal") { addSvg("line", { class: "draw-line", x1: 0, y1: p.y, x2: 1000, y2: p.y }); return; }
-  if (["trend", "box", "range"].includes(activeDrawingTool)) {
+  if (["box", "range"].includes(activeDrawingTool)) {
+    const cls = activeDrawingTool === "range" ? "draw-zone draw-range draw-preview" : "draw-zone draw-preview";
+    const rect = addSvg("rect", { class: cls, x: p.x, y: p.y, width: 0, height: 0, rx: 6 });
+    dragDrawing = { tool: activeDrawingTool, start: p, rect };
+    return;
+  }
+  if (activeDrawingTool === "trend") {
     if (!pendingPoint) { pendingPoint = p; addSvg("circle", { class: "draw-anchor", cx: p.x, cy: p.y, r: 5 }); return; }
     const a = pendingPoint; pendingPoint = null; drawingLayer?.querySelectorAll(".draw-anchor").forEach((anchor) => anchor.remove());
-    if (activeDrawingTool === "trend") addSvg("line", { class: "draw-line", x1: a.x, y1: a.y, x2: p.x, y2: p.y });
-    if (activeDrawingTool === "box" || activeDrawingTool === "range") addSvg("rect", { class: activeDrawingTool === "range" ? "draw-zone draw-range" : "draw-zone", x: Math.min(a.x, p.x), y: Math.min(a.y, p.y), width: Math.abs(p.x - a.x), height: Math.abs(p.y - a.y) });
+    addSvg("line", { class: "draw-line", x1: a.x, y1: a.y, x2: p.x, y2: p.y });
     return;
   }
   if (activeDrawingTool === "text") { const text = addSvg("text", { class: "draw-text", x: p.x, y: p.y }); text.textContent = "Note"; return; }
@@ -255,6 +267,30 @@ drawingLayer?.addEventListener("pointerdown", (event) => {
   addSvg("rect", { class: cls, x: p.x - 90, y: p.y - 38, width: 180, height: 76, rx: 8 });
   const text = addSvg("text", { class: "pattern-label", x: p.x - 70, y: p.y + 8 }); text.textContent = labels[activeDrawingTool] || "PATTERN";
   if (["bullflag", "breakout", "headshoulders", "doubletop"].includes(activeDrawingTool)) addSvg("path", { class: "pattern-line", d: `M ${p.x - 70} ${p.y + 34} L ${p.x - 25} ${p.y - 18} L ${p.x + 18} ${p.y + 18} L ${p.x + 70} ${p.y - 26}` });
+});
+
+drawingLayer?.addEventListener("pointermove", (event) => {
+  if (!dragDrawing) return;
+  event.preventDefault();
+  const attrs = boxAttrs(dragDrawing.start, pointFromEvent(event));
+  setSvgAttrs(dragDrawing.rect, attrs);
+});
+
+drawingLayer?.addEventListener("pointerup", (event) => {
+  if (!dragDrawing) return;
+  event.preventDefault();
+  const attrs = boxAttrs(dragDrawing.start, pointFromEvent(event));
+  const tooSmall = attrs.width < 10 || attrs.height < 10;
+  dragDrawing.rect.classList.remove("draw-preview");
+  if (tooSmall) dragDrawing.rect.remove();
+  else addBoxHandles(attrs);
+  dragDrawing = null;
+  drawingLayer.releasePointerCapture?.(event.pointerId);
+});
+
+drawingLayer?.addEventListener("pointercancel", () => {
+  dragDrawing?.rect?.remove();
+  dragDrawing = null;
 });
 
 const filterInput = document.querySelector("[data-filter-table]");
