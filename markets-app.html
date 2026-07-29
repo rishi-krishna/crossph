@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="CrossPoint Markets static app dashboard for watchlists, charts, screeners, alerts, and research notes." />
+    <meta name="theme-color" content="#05070a" />
+    <title>CrossPoint Markets App</title>
+    <link rel="icon" href="./monogram.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./markets-app.css" />
+  </head>
+  <body>
+    <main class="app-shell" data-market-app>
+      <header class="app-topbar">
+        <a class="app-brand" href="./markets.html" aria-label="Back to CrossPoint Markets">
+          <span class="app-mark" aria-hidden="true"><i></i></span>
+          <span>CrossPoint <b>Markets</b></span>
+        </a>
+        <label class="app-search" for="symbol-search">
+          <span>Search</span>
+          <input id="symbol-search" type="search" value="NVDA" aria-label="Search symbol" />
+        </label>
+        <div class="timeframe-group" aria-label="Static timeframe controls">
+          <button type="button">1D</button>
+          <button type="button" class="is-active">1W</button>
+          <button type="button">1M</button>
+          <button type="button">1Y</button>
+        </div>
+        <a class="exit-link" href="./markets.html">Product page</a>
+      </header>
+
+      <aside class="app-rail" aria-label="Markets app navigation">
+        <a href="#watchlist" class="is-active">Watchlist</a>
+        <a href="#screeners">Screeners</a>
+        <a href="#calendar">Calendar</a>
+        <a href="#research">Research</a>
+      </aside>
+
+      <section class="watchlist" id="watchlist" aria-label="Static watchlist">
+        <div class="panel-head"><span>Primary watchlist</span><b>Static data</b></div>
+        <button class="symbol-row is-active" type="button" data-app-symbol="NVDA" data-price="184.72" data-change="+2.18%" data-tone="up"><span>NVDA</span><strong>184.72</strong><b>+2.18%</b><small>AI infrastructure</small></button>
+        <button class="symbol-row" type="button" data-app-symbol="AAPL" data-price="214.08" data-change="+0.66%" data-tone="up"><span>AAPL</span><strong>214.08</strong><b>+0.66%</b><small>Consumer hardware</small></button>
+        <button class="symbol-row is-down" type="button" data-app-symbol="TSLA" data-price="312.40" data-change="-1.24%" data-tone="down"><span>TSLA</span><strong>312.40</strong><b>-1.24%</b><small>Support test</small></button>
+        <button class="symbol-row" type="button" data-app-symbol="BTC" data-price="118,240" data-change="+1.12%" data-tone="up"><span>BTC</span><strong>118,240</strong><b>+1.12%</b><small>Crypto benchmark</small></button>
+        <button class="symbol-row" type="button" data-app-symbol="GC" data-price="2,438.30" data-change="+0.31%" data-tone="up"><span>GOLD</span><strong>2,438.30</strong><b>+0.31%</b><small>Macro hedge</small></button>
+      </section>
+
+      <section class="chart-workspace" aria-label="Static chart workspace">
+        <div class="chart-command">
+          <div>
+            <p>Selected symbol</p>
+            <h1 data-selected-symbol>NVDA</h1>
+          </div>
+          <div class="selected-price"><strong data-selected-price>184.72</strong><span data-selected-change>+2.18%</span></div>
+        </div>
+        <div class="chart-canvas" role="img" aria-label="Static illustrative market chart">
+          <svg viewBox="0 0 980 430" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="appChartFill" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stop-color="#40f0b0" stop-opacity="0.24" />
+                <stop offset="1" stop-color="#40f0b0" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <path class="app-area" d="M24 340 L110 318 L184 329 L260 260 L342 286 L424 215 L508 231 L590 164 L672 186 L752 122 L838 148 L956 86 L956 410 L24 410 Z" />
+            <path class="app-line" d="M24 340 L110 318 L184 329 L260 260 L342 286 L424 215 L508 231 L590 164 L672 186 L752 122 L838 148 L956 86" />
+            <g class="app-volume">
+              <rect x="50" y="365" width="14" height="45" /><rect x="126" y="348" width="14" height="62" /><rect x="202" y="372" width="14" height="38" /><rect x="278" y="318" width="14" height="92" /><rect x="354" y="336" width="14" height="74" /><rect x="430" y="290" width="14" height="120" /><rect x="506" y="315" width="14" height="95" /><rect x="582" y="260" width="14" height="150" /><rect x="658" y="286" width="14" height="124" /><rect x="734" y="238" width="14" height="172" /><rect x="810" y="276" width="14" height="134" /><rect x="886" y="210" width="14" height="200" />
+            </g>
+          </svg>
+          <div class="price-axis"><span>190</span><span>180</span><span>170</span><span>160</span></div>
+        </div>
+        <div class="chart-footer">
+          <div><span>Volume</span><strong>72.4M</strong></div>
+          <div><span>Relative volume</span><strong>1.32x</strong></div>
+          <div><span>Trend score</span><strong>82 / 100</strong></div>
+          <div><span>Next event</span><strong>Thu, pre-market</strong></div>
+        </div>
+      </section>
+
+      <aside class="symbol-detail" aria-label="Symbol details and notes">
+        <div class="panel-head"><span>Symbol detail</span><b>Research</b></div>
+        <div class="detail-card"><span>Thesis</span><p data-selected-thesis>Momentum remains constructive while price holds above the prior breakout shelf.</p></div>
+        <div class="alert-list"><h2>Alerts</h2><p>Break above 188.40</p><p>Volume above 1.5x average</p><p>Close below 176.00 invalidates setup</p></div>
+        <label class="note-box" for="research-note"><span>Decision note</span><textarea id="research-note" rows="6">Static note: wait for confirmation before increasing exposure.</textarea></label>
+      </aside>
+
+      <section class="screener-dock" id="screeners">
+        <div class="dock-tabs" data-app-tabs>
+          <button type="button" class="is-active" data-app-tab="movers">Top movers</button>
+          <button type="button" data-app-tab="volume">High volume</button>
+          <button type="button" data-app-tab="calendar">Calendar</button>
+          <button type="button" data-app-tab="research">Research</button>
+        </div>
+        <div class="dock-panel is-active" data-app-panel="movers"><table><thead><tr><th>Symbol</th><th>Price</th><th>Change</th><th>Signal</th></tr></thead><tbody><tr><td>NVDA</td><td>184.72</td><td class="positive">+2.18%</td><td>Momentum expansion</td></tr><tr><td>AMD</td><td>176.30</td><td class="positive">+1.47%</td><td>Volume breakout</td></tr><tr><td>TSLA</td><td>312.40</td><td class="negative">-1.24%</td><td>Support test</td></tr></tbody></table></div>
+        <div class="dock-panel" data-app-panel="volume"><table><thead><tr><th>Symbol</th><th>Volume</th><th>Rel vol</th><th>Focus</th></tr></thead><tbody><tr><td>AAPL</td><td>72.4M</td><td>1.32x</td><td>Institutional flow</td></tr><tr><td>MU</td><td>48.1M</td><td>1.86x</td><td>Semiconductor watch</td></tr><tr><td>PLTR</td><td>41.7M</td><td>1.51x</td><td>Trend continuation</td></tr></tbody></table></div>
+        <div class="dock-panel" data-app-panel="calendar" id="calendar"><table><thead><tr><th>Date</th><th>Event</th><th>Market</th><th>Impact</th></tr></thead><tbody><tr><td>Today</td><td>Fed speakers</td><td>Rates</td><td>Medium</td></tr><tr><td>Thu</td><td>Initial claims</td><td>Macro</td><td>Medium</td></tr><tr><td>Fri</td><td>PCE inflation</td><td>Equities</td><td>High</td></tr></tbody></table></div>
+        <div class="dock-panel" data-app-panel="research" id="research"><div class="research-list"><article><span>Equities</span><p>Leadership is constructive, but breadth confirmation is still the main filter.</p></article><article><span>Crypto</span><p>Bitcoin strength remains useful while dominance holds above the prior range.</p></article><article><span>Macro</span><p>Rates are the key pressure point for long-duration growth exposure.</p></article></div></div>
+      </section>
+    </main>
+    <script src="./markets-app.js" defer></script>
+  </body>
+</html>

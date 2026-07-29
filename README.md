@@ -7,6 +7,7 @@ Static company website for **CrossPoint Holdings** and its education company, **
 - `/` - CrossPoint Holdings parent-company homepage
 - `/educators.html` - CrossPoint Educators U.S. university admissions page
 - `/markets.html` - CrossPoint Markets static market analytics product page
+- `/markets-app.html` - CrossPoint Markets static dashboard app preview
 
 CrossPoint Educators supports undergraduate, master's, PhD, and DBA applicants through profile evaluation, university shortlisting, application strategy, written materials, interviews, funding guidance, visa preparation, and enrollment transition.
 
