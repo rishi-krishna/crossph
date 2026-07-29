@@ -34,3 +34,6 @@ Configure Pages to deploy from the `main` branch and the repository root. No bui
 The public contact address is `hello@crossph.com`. To change it, update the contact links in the HTML pages and `CONTACT_EMAIL` in `script.js`.
 
 The contact form does not store or transmit information to a server. It opens the visitor's default email application with a prefilled message.
+
+
+CrossPoint Markets App currently includes static views for charts, watchlists, stock/ETF/bond/crypto-pair/script screeners, heatmaps, economic/earnings/dividend/IPO-style calendars, news, ideas, indicators, script lab, portfolio, options, macro maps, fundamental graphs, yield curves, market data, apps, community, broker/trading placeholders, widgets, and plans.

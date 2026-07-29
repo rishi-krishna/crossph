@@ -26,6 +26,10 @@
       <button data-module-target="superchart">Superchart</button>
       <button data-module-target="watchlists">Watchlists</button>
       <button data-module-target="screeners">Screeners</button>
+      <button data-module-target="etfs">ETF Screener</button>
+      <button data-module-target="bonds">Bond Screener</button>
+      <button data-module-target="pairs">CEX / DEX Pairs</button>
+      <button data-module-target="pine">Script Screener</button>
       <button data-module-target="heatmaps">Heatmaps</button>
       <button data-module-target="calendars">Calendars</button>
       <button data-module-target="news">News</button>
@@ -35,6 +39,12 @@
       <button data-module-target="portfolio">Portfolio</button>
       <button data-module-target="options">Options</button>
       <button data-module-target="macro">Macro</button>
+      <button data-module-target="fundamentals">Fundamental Graphs</button>
+      <button data-module-target="yieldcurves">Yield Curves</button>
+      <button data-module-target="marketdata">Market Data</button>
+      <button data-module-target="apps">Apps</button>
+      <button data-module-target="community">Community</button>
+      <button data-module-target="trading">Trading</button>
       <button data-module-target="brokers">Brokers</button>
       <button data-module-target="widgets">Widgets</button>
       <button data-module-target="plans">Plans</button>
@@ -68,6 +78,14 @@
 
       <section class="module" data-module="screeners"><div class="module-head"><div><p class="eyebrow">Discovery</p><h2>Static screeners</h2></div><input class="filter" data-filter-table type="search" placeholder="Filter rows" /></div><div class="table-wrap"><table data-screen-table><thead><tr><th>Symbol</th><th>Name</th><th>Asset</th><th>Price</th><th>Change</th><th>Signal</th></tr></thead><tbody><tr><td>NVDA</td><td>NVIDIA</td><td>Stock</td><td>184.72</td><td class="pos">+2.18%</td><td>Momentum</td></tr><tr><td>AMD</td><td>Advanced Micro Devices</td><td>Stock</td><td>176.30</td><td class="pos">+1.47%</td><td>Volume</td></tr><tr><td>TSLA</td><td>Tesla</td><td>Stock</td><td>312.40</td><td class="neg">-1.24%</td><td>Support</td></tr><tr><td>BTC</td><td>Bitcoin</td><td>Crypto</td><td>118,240</td><td class="pos">+1.12%</td><td>Breakout</td></tr><tr><td>GOLD</td><td>Gold futures</td><td>Futures</td><td>2,438.30</td><td class="pos">+0.31%</td><td>Hedge</td></tr></tbody></table></div></section>
 
+
+      <section class="module" data-module="etfs"><div class="module-head"><div><p class="eyebrow">ETF screener</p><h2>Funds, flows, and sector exposure</h2></div></div><div class="table-wrap"><table><thead><tr><th>Ticker</th><th>Theme</th><th>AUM</th><th>Flow</th><th>Signal</th></tr></thead><tbody><tr><td>XLK</td><td>Technology</td><td>$72.8B</td><td class="pos">+$418M</td><td>Leadership</td></tr><tr><td>SMH</td><td>Semiconductors</td><td>$28.4B</td><td class="pos">+$210M</td><td>Momentum</td></tr><tr><td>TLT</td><td>Long bonds</td><td>$51.3B</td><td class="neg">-$96M</td><td>Rates risk</td></tr></tbody></table></div></section>
+
+      <section class="module" data-module="bonds"><div class="module-head"><div><p class="eyebrow">Bond screener</p><h2>Rates, duration, and credit watch</h2></div></div><div class="macro-grid"><article><span>US 2Y</span><strong>3.92%</strong><p>Policy-sensitive yield.</p></article><article><span>US 10Y</span><strong>4.18%</strong><p>Growth discount rate.</p></article><article><span>IG Credit</span><strong>92 bps</strong><p>Spread remains contained.</p></article><article><span>HY Credit</span><strong>318 bps</strong><p>Risk appetite monitor.</p></article></div></section>
+
+      <section class="module" data-module="pairs"><div class="module-head"><div><p class="eyebrow">Crypto pairs</p><h2>CEX and DEX pair monitor</h2></div></div><div class="table-wrap"><table><thead><tr><th>Pair</th><th>Venue</th><th>Liquidity</th><th>24h Change</th><th>Watch</th></tr></thead><tbody><tr><td>BTC/USDT</td><td>CEX</td><td>$4.8B</td><td class="pos">+1.12%</td><td>Range high</td></tr><tr><td>ETH/USDC</td><td>DEX</td><td>$880M</td><td class="pos">+2.04%</td><td>Rotation</td></tr><tr><td>SOL/USDT</td><td>CEX</td><td>$610M</td><td class="neg">-0.74%</td><td>Support</td></tr></tbody></table></div></section>
+
+      <section class="module" data-module="pine"><div class="module-head"><div><p class="eyebrow">Script screener</p><h2>Static script scan results</h2></div></div><div class="indicator-grid"><article><span>Condition</span><h3>Trend above 50 SMA</h3><p>NVDA, AMD, MSFT, BTC pass the static condition.</p></article><article><span>Condition</span><h3>Relative volume above 1.5x</h3><p>AMD, MU, PLTR pass the static condition.</p></article><article><span>Condition</span><h3>Breakout watch</h3><p>NVDA and BTC are tagged for confirmation.</p></article></div></section>
       <section class="module" data-module="heatmaps"><div class="module-head"><div><p class="eyebrow">Heatmaps</p><h2>Market map previews</h2></div></div><div class="heatmap"><div class="hot xl">NVDA<br><b>+2.18%</b></div><div class="hot lg">AMD<br><b>+1.47%</b></div><div class="cold md">TSLA<br><b>-1.24%</b></div><div class="hot md">AAPL<br><b>+0.66%</b></div><div class="hot sm">BTC<br><b>+1.12%</b></div><div class="cold sm">DXY<br><b>-0.09%</b></div><div class="flat sm">US10Y<br><b>0.00%</b></div><div class="hot sm">GOLD<br><b>+0.31%</b></div></div></section>
 
       <section class="module" data-module="calendars"><div class="module-head"><div><p class="eyebrow">Calendars</p><h2>Economic, earnings, dividends, IPOs</h2></div></div><div class="calendar-grid"><article><span>Today</span><h3>Fed speakers</h3><p>Rates - medium impact</p></article><article><span>Thu</span><h3>Initial claims</h3><p>Macro - medium impact</p></article><article><span>Fri</span><h3>PCE inflation</h3><p>Equities - high impact</p></article><article><span>Next week</span><h3>AI earnings basket</h3><p>NVDA, AMD, MU, AVGO</p></article></div></section>
@@ -90,6 +108,18 @@ signal = trend and volume_ok ? "WATCH" : "WAIT"</code></pre><div class="console"
 
       <section class="module" data-module="macro"><div class="module-head"><div><p class="eyebrow">Macro maps</p><h2>Macro dashboard</h2></div></div><div class="macro-grid"><article><span>US 10Y</span><strong>4.18%</strong><p>Rates pressure watch</p></article><article><span>Inflation</span><strong>2.9%</strong><p>PCE risk event</p></article><article><span>Dollar</span><strong>98.41</strong><p>Support test</p></article><article><span>Oil</span><strong>76.20</strong><p>Energy impulse</p></article></div></section>
 
+
+      <section class="module" data-module="fundamentals"><div class="module-head"><div><p class="eyebrow">Fundamental graphs</p><h2>Revenue, margin, valuation, and growth curves</h2></div></div><div class="graph-grid"><article><span>Revenue</span><div class="mini-bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:61%"></i><i style="height:76%"></i><i style="height:88%"></i></div><p>Five-year sample growth trend.</p></article><article><span>Gross margin</span><div class="mini-line"></div><p>Margin profile remains constructive.</p></article><article><span>Forward P/E</span><strong>34.8x</strong><p>Premium to sector median.</p></article></div></section>
+
+      <section class="module" data-module="yieldcurves"><div class="module-head"><div><p class="eyebrow">Yield curves</p><h2>Static curve monitor</h2></div></div><div class="curve-card"><div><span>3M</span><b style="height:72%"></b></div><div><span>2Y</span><b style="height:58%"></b></div><div><span>5Y</span><b style="height:62%"></b></div><div><span>10Y</span><b style="height:70%"></b></div><div><span>30Y</span><b style="height:82%"></b></div></div></section>
+
+      <section class="module" data-module="marketdata"><div class="module-head"><div><p class="eyebrow">Market data</p><h2>Exchange data packages and status</h2></div></div><div class="integration-grid"><article><h3>US equities bundle</h3><p>Static placeholder for future exchange subscription state.</p></article><article><h3>Crypto consolidated</h3><p>Spot and perpetual pair coverage placeholder.</p></article><article><h3>Futures delayed</h3><p>Commodities and index futures placeholder.</p></article></div></section>
+
+      <section class="module" data-module="apps"><div class="module-head"><div><p class="eyebrow">Apps</p><h2>Mobile and desktop app previews</h2></div></div><div class="app-preview-grid"><article><h3>Mobile</h3><p>Compact watchlists, alerts, chart snapshots, and research reading mode.</p></article><article><h3>Desktop</h3><p>Multi-monitor chart layouts, saved workspaces, and keyboard-first navigation.</p></article></div></section>
+
+      <section class="module" data-module="community"><div class="module-head"><div><p class="eyebrow">Community</p><h2>Social network and moderation shell</h2></div></div><div class="feed"><article><span>Idea stream</span><h3>Publish original research with long, short, and watch labels.</h3></article><article><span>Profiles</span><h3>Analyst pages, reputation, saved ideas, and house rules placeholder.</h3></article><article><span>Moderation</span><h3>Static queue for future review, reports, and contributor controls.</h3></article></div></section>
+
+      <section class="module" data-module="trading"><div class="module-head"><div><p class="eyebrow">Trading</p><h2>Broker comparison and paper order ticket</h2></div></div><div class="trading-grid"><article><h3>Broker comparison</h3><p>Fees, asset classes, routing, and account support placeholder.</p></article><article><h3>Paper order ticket</h3><label>Side<select><option>Buy</option><option>Sell</option></select></label><label>Qty<input value="10" /></label><button disabled>Static only</button></article><article><h3>Execution log</h3><p>No live trading. This is a UI shell for future backend integration.</p></article></div></section>
       <section class="module" data-module="brokers"><div class="module-head"><div><p class="eyebrow">Brokers</p><h2>Broker integration placeholder</h2></div></div><div class="integration-grid"><article><h3>Paper trading</h3><p>Static execution simulator placeholder.</p></article><article><h3>Broker connection</h3><p>Future OAuth and account linking area.</p></article><article><h3>Order ticket</h3><p>Disabled static ticket for future backend.</p></article></div></section>
 
       <section class="module" data-module="widgets"><div class="module-head"><div><p class="eyebrow">Business tools</p><h2>Widgets and charting library placeholders</h2></div></div><div class="widget-grid"><article><h3>Embeddable market card</h3><p>Future script tag output for external sites.</p></article><article><h3>Chart library</h3><p>Reusable CrossPoint chart component placeholder.</p></article><article><h3>API status</h3><p>Static API dashboard for future uptime.</p></article></div></section>
