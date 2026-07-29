@@ -23,7 +23,7 @@ Open `index.html` directly, or serve the repository with any static file server.
 
 Hero images are stored in `images/` so the pages render locally and on GitHub Pages without depending on remote hotlinks. The current photography is sourced from Unsplash.
 
-The Holdings homepage uses `images/crosspoint-markets-terminal.png` as the current Markets product preview. Markets calls to action open the separately deployed React application.
+The Holdings homepage and Markets product page use `images/crosspoint-markets-terminal.png` as the current application preview. Markets calls to action and the linked preview open the separately deployed React application.
 
 ## GitHub Pages
 
