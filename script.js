@@ -1,4 +1,4 @@
-﻿const CONTACT_EMAIL = "hello@crossph.com";
+const CONTACT_EMAIL = "hello@crossph.com";
 
 const header = document.querySelector("[data-header]");
 const menuToggle = document.querySelector("[data-menu-toggle]");
@@ -87,4 +87,19 @@ contactForm?.addEventListener("submit", (event) => {
 
   formNote?.replaceChildren("Opening your email application…");
   window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
+const marketTabs = document.querySelector("[data-market-tabs]");
+const marketTables = document.querySelectorAll("[data-screener-table]");
+
+marketTabs?.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-tab-target]");
+  if (!button) return;
+
+  const target = button.getAttribute("data-tab-target");
+  marketTabs.querySelectorAll("[data-tab-target]").forEach((tab) => {
+    tab.classList.toggle("is-active", tab === button);
+  });
+  marketTables.forEach((table) => {
+    table.classList.toggle("is-active", table.getAttribute("data-screener-table") === target);
+  });
 });
