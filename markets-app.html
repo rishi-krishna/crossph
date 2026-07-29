@@ -21,7 +21,7 @@
       <a class="product-link" href="./markets.html">Product page</a>
     </header>
 
-    <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="false">☰</button>
+    <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="false">Panel</button>
     <aside class="sidebar" aria-label="Platform modules">
       <button class="is-active" data-module-target="overview">Overview</button>
       <button data-module-target="superchart">Superchart</button>
@@ -89,8 +89,10 @@
           <div class="big-chart tv-chart-shell">
             <div class="chart-title"><span data-chart-symbol>NVDA</span><strong data-chart-price>184.72</strong><b data-chart-change>+2.18%</b></div>
             <div class="chart-badges"><span>OHLC</span><span>Volume</span><span>Crosshair</span><span>Zoom / pan</span><span>Static sample data</span></div><a class="chart-credit" href="https://www.tradingview.com/" target="_blank" rel="noopener">Charts powered by TradingView Lightweight Charts</a>
-            <div class="tv-chart" data-lightweight-chart role="img" aria-label="Interactive sample financial chart"></div>
-            <svg class="drawing-layer" data-drawing-layer viewBox="0 0 1000 560" preserveAspectRatio="none" aria-label="Static drawing overlay"></svg>
+            <div class="chart-stage-wrap" data-chart-stage>
+              <div class="tv-chart" data-lightweight-chart role="img" aria-label="Interactive sample financial chart"></div>
+              <svg class="drawing-layer" data-drawing-layer viewBox="0 0 1000 560" preserveAspectRatio="none" aria-label="Drawing overlay for static chart annotations"></svg>
+            </div>
             <div class="ohlc-panel" data-ohlc-panel><span>O 0.00</span><span>H 0.00</span><span>L 0.00</span><span>C 0.00</span><span>Vol 0</span><span>MA 0.00</span><span>Range 0.00</span></div>
             <p class="chart-fallback" data-chart-fallback hidden>Chart library unavailable. Static data and platform modules still work.</p>
           </div>

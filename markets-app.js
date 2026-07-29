@@ -9,8 +9,9 @@ moduleButtons.forEach((button) => {
 });
 
 sidebarToggle?.addEventListener("click", () => {
-  const collapsed = !platform.classList.toggle("sidebar-collapsed");
-  sidebarToggle.setAttribute("aria-expanded", String(collapsed));
+  const expanded = platform.classList.toggle("sidebar-collapsed") === false;
+  sidebarToggle.setAttribute("aria-expanded", String(expanded));
+  resizeMarketChart();
 });
 
 function showModule(name) {
@@ -200,7 +201,15 @@ function pushLiveTick() {
 }
 
 function startLiveFeed() { clearInterval(liveTimer); liveTimer = setInterval(pushLiveTick, 2200); }
-function resizeMarketChart() { if (!marketChart) return; requestAnimationFrame(() => marketChart.timeScale().fitContent()); }
+function resizeMarketChart() {
+  if (!marketChart || !chartContainer) return;
+  requestAnimationFrame(() => {
+    const width = chartContainer.clientWidth;
+    const height = chartContainer.clientHeight;
+    if (width > 0 && height > 0) marketChart.resize?.(width, height);
+    marketChart.timeScale().fitContent();
+  });
+}
 
 function updateSelectedSymbol(symbol, price, change) {
   activeSymbol?.replaceChildren(symbol); activeChange?.replaceChildren(change); chartSymbol?.replaceChildren(symbol); chartPrice?.replaceChildren(price); chartChange?.replaceChildren(change); chartChange?.classList.toggle("neg", change.startsWith("-")); if (symbolSearch) symbolSearch.value = symbol; clearDrawings(false); renderMarketChart(symbol, currentType);
@@ -216,21 +225,27 @@ document.querySelector("[data-live-toggle]")?.addEventListener("click", (event) 
 document.querySelector("[data-toggle-grid]")?.addEventListener("click", (event) => { gridVisible = !gridVisible; event.currentTarget.setAttribute("aria-pressed", String(gridVisible)); chartShell?.classList.toggle("no-grid", !gridVisible); marketChart?.applyOptions({ grid: { vertLines: { color: gridVisible ? "rgba(148,163,184,.11)" : "rgba(148,163,184,0)" }, horzLines: { color: gridVisible ? "rgba(148,163,184,.11)" : "rgba(148,163,184,0)" } } }); });
 
 function addSvg(tag, attrs) { const el = document.createElementNS("http://www.w3.org/2000/svg", tag); Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value)); drawingLayer?.appendChild(el); return el; }
-function pointFromEvent(event) { const rect = drawingLayer.getBoundingClientRect(); return { x: round(((event.clientX - rect.left) / rect.width) * 1000), y: round(((event.clientY - rect.top) / rect.height) * 560) }; }
+function pointFromEvent(event) {
+  const rect = drawingLayer.getBoundingClientRect();
+  const x = Math.max(0, Math.min(1000, ((event.clientX - rect.left) / rect.width) * 1000));
+  const y = Math.max(0, Math.min(560, ((event.clientY - rect.top) / rect.height) * 560));
+  return { x: round(x), y: round(y) };
+}
 function clearDrawings(resetTool = true) { drawingLayer?.replaceChildren(); pendingPoint = null; if (resetTool) setDrawingTool("cursor"); }
-function setDrawingTool(tool) { activeDrawingTool = tool; pendingPoint = null; chartShell?.classList.toggle("drawing-active", tool !== "cursor"); document.querySelectorAll("[data-drawing-tool]").forEach((button) => button.classList.toggle("is-active", button.dataset.drawingTool === tool)); }
+function setDrawingTool(tool) { activeDrawingTool = tool; pendingPoint = null; drawingLayer?.querySelectorAll(".draw-anchor").forEach((anchor) => anchor.remove()); chartShell?.classList.toggle("drawing-active", tool !== "cursor"); document.querySelectorAll("[data-drawing-tool]").forEach((button) => button.classList.toggle("is-active", button.dataset.drawingTool === tool)); }
 
 document.querySelectorAll("[data-drawing-tool]").forEach((button) => button.addEventListener("click", () => setDrawingTool(button.dataset.drawingTool)));
 document.querySelector("[data-drawing-clear]")?.addEventListener("click", () => clearDrawings());
 
-drawingLayer?.addEventListener("click", (event) => {
+drawingLayer?.addEventListener("pointerdown", (event) => {
   if (activeDrawingTool === "cursor") return;
+  event.preventDefault();
   const p = pointFromEvent(event);
-  if (["trend", "horizontal", "box", "range"].includes(activeDrawingTool)) {
-    if (!pendingPoint) { pendingPoint = p; return; }
-    const a = pendingPoint; pendingPoint = null;
+  if (activeDrawingTool === "horizontal") { addSvg("line", { class: "draw-line", x1: 0, y1: p.y, x2: 1000, y2: p.y }); return; }
+  if (["trend", "box", "range"].includes(activeDrawingTool)) {
+    if (!pendingPoint) { pendingPoint = p; addSvg("circle", { class: "draw-anchor", cx: p.x, cy: p.y, r: 5 }); return; }
+    const a = pendingPoint; pendingPoint = null; drawingLayer?.querySelectorAll(".draw-anchor").forEach((anchor) => anchor.remove());
     if (activeDrawingTool === "trend") addSvg("line", { class: "draw-line", x1: a.x, y1: a.y, x2: p.x, y2: p.y });
-    if (activeDrawingTool === "horizontal") addSvg("line", { class: "draw-line", x1: 0, y1: p.y, x2: 1000, y2: p.y });
     if (activeDrawingTool === "box" || activeDrawingTool === "range") addSvg("rect", { class: activeDrawingTool === "range" ? "draw-zone draw-range" : "draw-zone", x: Math.min(a.x, p.x), y: Math.min(a.y, p.y), width: Math.abs(p.x - a.x), height: Math.abs(p.y - a.y) });
     return;
   }
