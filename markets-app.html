@@ -21,6 +21,7 @@
       <a class="product-link" href="./markets.html">Product page</a>
     </header>
 
+    <button class="sidebar-toggle" type="button" data-sidebar-toggle aria-expanded="false">☰</button>
     <aside class="sidebar" aria-label="Platform modules">
       <button class="is-active" data-module-target="overview">Overview</button>
       <button data-module-target="superchart">Superchart</button>
@@ -75,15 +76,22 @@
             <button type="button" data-chart-type="baseline">Baseline</button>
             <button type="button" data-toggle-series="ma">MA</button>
             <button type="button" data-toggle-series="compare">Compare</button>
+            <button type="button" data-toggle-series="volume" aria-pressed="true">Volume</button>
+            <button type="button" data-toggle-series="markers" aria-pressed="true">Markers</button>
+            <button type="button" data-live-toggle aria-pressed="true">Live sample</button>
+            <button type="button" data-toggle-grid aria-pressed="true">Grid</button>
+            <button type="button" data-drawing-clear>Clear drawings</button>
             <button type="button" data-chart-reset>Reset</button>
           </div>
         </div>
         <div class="chart-layout">
-          <aside class="tool-rail"><button>+</button><button>/</button><button>%</button><button>Fib</button><button>Txt</button><button>R</button></aside>
+          <aside class="tool-rail" aria-label="Drawing tools"><button class="is-active" type="button" data-drawing-tool="cursor">Cursor</button><button type="button" data-drawing-tool="trend">Trend</button><button type="button" data-drawing-tool="horizontal">H-Line</button><button type="button" data-drawing-tool="box">Box</button><button type="button" data-drawing-tool="text">Text</button><button type="button" data-drawing-tool="range">Range</button><button type="button" data-drawing-tool="bullflag">Bull flag</button><button type="button" data-drawing-tool="breakout">Breakout</button><button type="button" data-drawing-tool="support">Support</button><button type="button" data-drawing-tool="resistance">Resistance</button><button type="button" data-drawing-tool="headshoulders">H&S</button><button type="button" data-drawing-tool="doubletop">Dbl top</button></aside>
           <div class="big-chart tv-chart-shell">
             <div class="chart-title"><span data-chart-symbol>NVDA</span><strong data-chart-price>184.72</strong><b data-chart-change>+2.18%</b></div>
             <div class="chart-badges"><span>OHLC</span><span>Volume</span><span>Crosshair</span><span>Zoom / pan</span><span>Static sample data</span></div><a class="chart-credit" href="https://www.tradingview.com/" target="_blank" rel="noopener">Charts powered by TradingView Lightweight Charts</a>
             <div class="tv-chart" data-lightweight-chart role="img" aria-label="Interactive sample financial chart"></div>
+            <svg class="drawing-layer" data-drawing-layer viewBox="0 0 1000 560" preserveAspectRatio="none" aria-label="Static drawing overlay"></svg>
+            <div class="ohlc-panel" data-ohlc-panel><span>O 0.00</span><span>H 0.00</span><span>L 0.00</span><span>C 0.00</span><span>Vol 0</span><span>MA 0.00</span><span>Range 0.00</span></div>
             <p class="chart-fallback" data-chart-fallback hidden>Chart library unavailable. Static data and platform modules still work.</p>
           </div>
           <aside class="right-watch"><h3>Watchlist</h3><button class="symbol is-active" data-symbol="NVDA" data-price="184.72" data-change="+2.18%">NVDA <b>+2.18%</b></button><button class="symbol" data-symbol="AAPL" data-price="214.08" data-change="+0.66%">AAPL <b>+0.66%</b></button><button class="symbol neg" data-symbol="TSLA" data-price="312.40" data-change="-1.24%">TSLA <b>-1.24%</b></button><button class="symbol" data-symbol="BTC" data-price="118,240" data-change="+1.12%">BTC <b>+1.12%</b></button></aside>
