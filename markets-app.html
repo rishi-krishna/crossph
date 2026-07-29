@@ -1,105 +1,102 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="CrossPoint Markets static app dashboard for watchlists, charts, screeners, alerts, and research notes." />
-    <meta name="theme-color" content="#05070a" />
-    <title>CrossPoint Markets App</title>
-    <link rel="icon" href="./monogram.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./markets-app.css" />
-  </head>
-  <body>
-    <main class="app-shell" data-market-app>
-      <header class="app-topbar">
-        <a class="app-brand" href="./markets.html" aria-label="Back to CrossPoint Markets">
-          <span class="app-mark" aria-hidden="true"><i></i></span>
-          <span>CrossPoint <b>Markets</b></span>
-        </a>
-        <label class="app-search" for="symbol-search">
-          <span>Search</span>
-          <input id="symbol-search" type="search" value="NVDA" aria-label="Search symbol" />
-        </label>
-        <div class="timeframe-group" aria-label="Static timeframe controls">
-          <button type="button">1D</button>
-          <button type="button" class="is-active">1W</button>
-          <button type="button">1M</button>
-          <button type="button">1Y</button>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="CrossPoint Markets static platform shell for charts, screeners, heatmaps, calendars, research, portfolios, options, macro, and market tools." />
+  <meta name="theme-color" content="#05070a" />
+  <title>CrossPoint Markets Platform</title>
+  <link rel="icon" href="./monogram.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./markets-app.css" />
+</head>
+<body>
+  <div class="platform" data-platform>
+    <header class="topbar">
+      <a class="brand" href="./markets.html" aria-label="CrossPoint Markets product page"><span class="mark"><i></i></span><span>CrossPoint <b>Markets</b></span></a>
+      <label class="search"><span>Symbol</span><input type="search" value="NVDA" data-symbol-search aria-label="Search symbol" /></label>
+      <nav class="quick-tabs" aria-label="Timeframe"><button>1D</button><button class="is-active">1W</button><button>1M</button><button>1Y</button></nav>
+      <a class="product-link" href="./markets.html">Product page</a>
+    </header>
+
+    <aside class="sidebar" aria-label="Platform modules">
+      <button class="is-active" data-module-target="overview">Overview</button>
+      <button data-module-target="superchart">Superchart</button>
+      <button data-module-target="watchlists">Watchlists</button>
+      <button data-module-target="screeners">Screeners</button>
+      <button data-module-target="heatmaps">Heatmaps</button>
+      <button data-module-target="calendars">Calendars</button>
+      <button data-module-target="news">News</button>
+      <button data-module-target="ideas">Ideas</button>
+      <button data-module-target="indicators">Indicators</button>
+      <button data-module-target="scriptlab">Script Lab</button>
+      <button data-module-target="portfolio">Portfolio</button>
+      <button data-module-target="options">Options</button>
+      <button data-module-target="macro">Macro</button>
+      <button data-module-target="brokers">Brokers</button>
+      <button data-module-target="widgets">Widgets</button>
+      <button data-module-target="plans">Plans</button>
+    </aside>
+
+    <main class="workspace">
+      <section class="module is-active" data-module="overview">
+        <div class="hero-panel">
+          <div><p class="eyebrow">Static platform shell</p><h1>Every market workflow in one CrossPoint surface.</h1><p>Charts, screeners, calendars, heatmaps, ideas, strategy previews, portfolio views, options, macro, and integration placeholders. No live data yet.</p></div>
+          <div class="pulse-card"><span>Selected</span><strong data-active-symbol>NVDA</strong><b data-active-change>+2.18%</b><small>Sample data only</small></div>
         </div>
-        <a class="exit-link" href="./markets.html">Product page</a>
-      </header>
-
-      <aside class="app-rail" aria-label="Markets app navigation">
-        <a href="#watchlist" class="is-active">Watchlist</a>
-        <a href="#screeners">Screeners</a>
-        <a href="#calendar">Calendar</a>
-        <a href="#research">Research</a>
-      </aside>
-
-      <section class="watchlist" id="watchlist" aria-label="Static watchlist">
-        <div class="panel-head"><span>Primary watchlist</span><b>Static data</b></div>
-        <button class="symbol-row is-active" type="button" data-app-symbol="NVDA" data-price="184.72" data-change="+2.18%" data-tone="up"><span>NVDA</span><strong>184.72</strong><b>+2.18%</b><small>AI infrastructure</small></button>
-        <button class="symbol-row" type="button" data-app-symbol="AAPL" data-price="214.08" data-change="+0.66%" data-tone="up"><span>AAPL</span><strong>214.08</strong><b>+0.66%</b><small>Consumer hardware</small></button>
-        <button class="symbol-row is-down" type="button" data-app-symbol="TSLA" data-price="312.40" data-change="-1.24%" data-tone="down"><span>TSLA</span><strong>312.40</strong><b>-1.24%</b><small>Support test</small></button>
-        <button class="symbol-row" type="button" data-app-symbol="BTC" data-price="118,240" data-change="+1.12%" data-tone="up"><span>BTC</span><strong>118,240</strong><b>+1.12%</b><small>Crypto benchmark</small></button>
-        <button class="symbol-row" type="button" data-app-symbol="GC" data-price="2,438.30" data-change="+0.31%" data-tone="up"><span>GOLD</span><strong>2,438.30</strong><b>+0.31%</b><small>Macro hedge</small></button>
+        <div class="summary-grid">
+          <article><span>Market summary</span><strong>5 asset classes</strong><p>Stocks, crypto, futures, forex, macro.</p></article>
+          <article><span>Research stream</span><strong>18 notes</strong><p>Original static research and idea cards.</p></article>
+          <article><span>Screeners</span><strong>42 rows</strong><p>Movers, volume, volatility, dividends, IPOs.</p></article>
+          <article><span>Portfolio preview</span><strong>$248.6K</strong><p>Static holdings and allocation model.</p></article>
+        </div>
+        <div class="ticker-strip"><span>SPX 6,372.44 <b>+0.42%</b></span><span>NDX 23,184.10 <b class="neg">-0.18%</b></span><span>BTC 118,240 <b>+1.12%</b></span><span>GOLD 2,438.30 <b>+0.31%</b></span><span>DXY 98.41 <b class="neg">-0.09%</b></span></div>
       </section>
 
-      <section class="chart-workspace" aria-label="Static chart workspace">
-        <div class="chart-command">
-          <div>
-            <p>Selected symbol</p>
-            <h1 data-selected-symbol>NVDA</h1>
-          </div>
-          <div class="selected-price"><strong data-selected-price>184.72</strong><span data-selected-change>+2.18%</span></div>
-        </div>
-        <div class="chart-canvas" role="img" aria-label="Static illustrative market chart">
-          <svg viewBox="0 0 980 430" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="appChartFill" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0" stop-color="#40f0b0" stop-opacity="0.24" />
-                <stop offset="1" stop-color="#40f0b0" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <path class="app-area" d="M24 340 L110 318 L184 329 L260 260 L342 286 L424 215 L508 231 L590 164 L672 186 L752 122 L838 148 L956 86 L956 410 L24 410 Z" />
-            <path class="app-line" d="M24 340 L110 318 L184 329 L260 260 L342 286 L424 215 L508 231 L590 164 L672 186 L752 122 L838 148 L956 86" />
-            <g class="app-volume">
-              <rect x="50" y="365" width="14" height="45" /><rect x="126" y="348" width="14" height="62" /><rect x="202" y="372" width="14" height="38" /><rect x="278" y="318" width="14" height="92" /><rect x="354" y="336" width="14" height="74" /><rect x="430" y="290" width="14" height="120" /><rect x="506" y="315" width="14" height="95" /><rect x="582" y="260" width="14" height="150" /><rect x="658" y="286" width="14" height="124" /><rect x="734" y="238" width="14" height="172" /><rect x="810" y="276" width="14" height="134" /><rect x="886" y="210" width="14" height="200" />
-            </g>
-          </svg>
-          <div class="price-axis"><span>190</span><span>180</span><span>170</span><span>160</span></div>
-        </div>
-        <div class="chart-footer">
-          <div><span>Volume</span><strong>72.4M</strong></div>
-          <div><span>Relative volume</span><strong>1.32x</strong></div>
-          <div><span>Trend score</span><strong>82 / 100</strong></div>
-          <div><span>Next event</span><strong>Thu, pre-market</strong></div>
+      <section class="module" data-module="superchart">
+        <div class="module-head"><div><p class="eyebrow">Advanced chart workspace</p><h2>Static superchart preview</h2></div><div class="toolbar"><button>Compare</button><button>Indicators</button><button>Alerts</button><button>Replay</button></div></div>
+        <div class="chart-layout">
+          <aside class="tool-rail"><button>+</button><button>/</button><button>%</button><button>Fib</button><button>Txt</button><button>R</button></aside>
+          <div class="big-chart"><div class="chart-title"><span data-chart-symbol>NVDA</span><strong data-chart-price>184.72</strong><b data-chart-change>+2.18%</b></div><svg viewBox="0 0 1000 430" preserveAspectRatio="none"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#40f0b0" stop-opacity=".24"/><stop offset="1" stop-color="#40f0b0" stop-opacity="0"/></linearGradient></defs><path class="area" d="M20 340 L100 320 L180 330 L260 250 L340 282 L420 212 L510 235 L590 160 L675 188 L750 120 L840 150 L970 82 L970 410 L20 410 Z"/><path class="line" d="M20 340 L100 320 L180 330 L260 250 L340 282 L420 212 L510 235 L590 160 L675 188 L750 120 L840 150 L970 82"/><g class="bars"><rect x="60" y="360" width="14" height="50"/><rect x="140" y="340" width="14" height="70"/><rect x="220" y="370" width="14" height="40"/><rect x="300" y="310" width="14" height="100"/><rect x="380" y="330" width="14" height="80"/><rect x="460" y="285" width="14" height="125"/><rect x="540" y="315" width="14" height="95"/><rect x="620" y="260" width="14" height="150"/><rect x="700" y="285" width="14" height="125"/><rect x="780" y="235" width="14" height="175"/><rect x="860" y="275" width="14" height="135"/></g></svg></div>
+          <aside class="right-watch"><h3>Watchlist</h3><button class="symbol is-active" data-symbol="NVDA" data-price="184.72" data-change="+2.18%">NVDA <b>+2.18%</b></button><button class="symbol" data-symbol="AAPL" data-price="214.08" data-change="+0.66%">AAPL <b>+0.66%</b></button><button class="symbol neg" data-symbol="TSLA" data-price="312.40" data-change="-1.24%">TSLA <b>-1.24%</b></button><button class="symbol" data-symbol="BTC" data-price="118,240" data-change="+1.12%">BTC <b>+1.12%</b></button></aside>
         </div>
       </section>
 
-      <aside class="symbol-detail" aria-label="Symbol details and notes">
-        <div class="panel-head"><span>Symbol detail</span><b>Research</b></div>
-        <div class="detail-card"><span>Thesis</span><p data-selected-thesis>Momentum remains constructive while price holds above the prior breakout shelf.</p></div>
-        <div class="alert-list"><h2>Alerts</h2><p>Break above 188.40</p><p>Volume above 1.5x average</p><p>Close below 176.00 invalidates setup</p></div>
-        <label class="note-box" for="research-note"><span>Decision note</span><textarea id="research-note" rows="6">Static note: wait for confirmation before increasing exposure.</textarea></label>
-      </aside>
+      <section class="module" data-module="watchlists"><div class="module-head"><div><p class="eyebrow">Lists</p><h2>Watchlists and alerts</h2></div></div><div class="list-grid"><article><h3>AI leaders</h3><p>NVDA, AMD, MSFT, AVGO, MU</p><b>Momentum bias</b></article><article><h3>Macro hedges</h3><p>GOLD, DXY, US10Y, CL1, TLT</p><b>Event risk</b></article><article><h3>Crypto majors</h3><p>BTC, ETH, SOL, XRP, ADA</p><b>Range expansion</b></article><article><h3>Alerts queue</h3><p>NVDA &gt; 188.40, BTC &gt; 120K, DXY &lt; 98</p><b>3 pending</b></article></div></section>
 
-      <section class="screener-dock" id="screeners">
-        <div class="dock-tabs" data-app-tabs>
-          <button type="button" class="is-active" data-app-tab="movers">Top movers</button>
-          <button type="button" data-app-tab="volume">High volume</button>
-          <button type="button" data-app-tab="calendar">Calendar</button>
-          <button type="button" data-app-tab="research">Research</button>
-        </div>
-        <div class="dock-panel is-active" data-app-panel="movers"><table><thead><tr><th>Symbol</th><th>Price</th><th>Change</th><th>Signal</th></tr></thead><tbody><tr><td>NVDA</td><td>184.72</td><td class="positive">+2.18%</td><td>Momentum expansion</td></tr><tr><td>AMD</td><td>176.30</td><td class="positive">+1.47%</td><td>Volume breakout</td></tr><tr><td>TSLA</td><td>312.40</td><td class="negative">-1.24%</td><td>Support test</td></tr></tbody></table></div>
-        <div class="dock-panel" data-app-panel="volume"><table><thead><tr><th>Symbol</th><th>Volume</th><th>Rel vol</th><th>Focus</th></tr></thead><tbody><tr><td>AAPL</td><td>72.4M</td><td>1.32x</td><td>Institutional flow</td></tr><tr><td>MU</td><td>48.1M</td><td>1.86x</td><td>Semiconductor watch</td></tr><tr><td>PLTR</td><td>41.7M</td><td>1.51x</td><td>Trend continuation</td></tr></tbody></table></div>
-        <div class="dock-panel" data-app-panel="calendar" id="calendar"><table><thead><tr><th>Date</th><th>Event</th><th>Market</th><th>Impact</th></tr></thead><tbody><tr><td>Today</td><td>Fed speakers</td><td>Rates</td><td>Medium</td></tr><tr><td>Thu</td><td>Initial claims</td><td>Macro</td><td>Medium</td></tr><tr><td>Fri</td><td>PCE inflation</td><td>Equities</td><td>High</td></tr></tbody></table></div>
-        <div class="dock-panel" data-app-panel="research" id="research"><div class="research-list"><article><span>Equities</span><p>Leadership is constructive, but breadth confirmation is still the main filter.</p></article><article><span>Crypto</span><p>Bitcoin strength remains useful while dominance holds above the prior range.</p></article><article><span>Macro</span><p>Rates are the key pressure point for long-duration growth exposure.</p></article></div></div>
-      </section>
+      <section class="module" data-module="screeners"><div class="module-head"><div><p class="eyebrow">Discovery</p><h2>Static screeners</h2></div><input class="filter" data-filter-table type="search" placeholder="Filter rows" /></div><div class="table-wrap"><table data-screen-table><thead><tr><th>Symbol</th><th>Name</th><th>Asset</th><th>Price</th><th>Change</th><th>Signal</th></tr></thead><tbody><tr><td>NVDA</td><td>NVIDIA</td><td>Stock</td><td>184.72</td><td class="pos">+2.18%</td><td>Momentum</td></tr><tr><td>AMD</td><td>Advanced Micro Devices</td><td>Stock</td><td>176.30</td><td class="pos">+1.47%</td><td>Volume</td></tr><tr><td>TSLA</td><td>Tesla</td><td>Stock</td><td>312.40</td><td class="neg">-1.24%</td><td>Support</td></tr><tr><td>BTC</td><td>Bitcoin</td><td>Crypto</td><td>118,240</td><td class="pos">+1.12%</td><td>Breakout</td></tr><tr><td>GOLD</td><td>Gold futures</td><td>Futures</td><td>2,438.30</td><td class="pos">+0.31%</td><td>Hedge</td></tr></tbody></table></div></section>
+
+      <section class="module" data-module="heatmaps"><div class="module-head"><div><p class="eyebrow">Heatmaps</p><h2>Market map previews</h2></div></div><div class="heatmap"><div class="hot xl">NVDA<br><b>+2.18%</b></div><div class="hot lg">AMD<br><b>+1.47%</b></div><div class="cold md">TSLA<br><b>-1.24%</b></div><div class="hot md">AAPL<br><b>+0.66%</b></div><div class="hot sm">BTC<br><b>+1.12%</b></div><div class="cold sm">DXY<br><b>-0.09%</b></div><div class="flat sm">US10Y<br><b>0.00%</b></div><div class="hot sm">GOLD<br><b>+0.31%</b></div></div></section>
+
+      <section class="module" data-module="calendars"><div class="module-head"><div><p class="eyebrow">Calendars</p><h2>Economic, earnings, dividends, IPOs</h2></div></div><div class="calendar-grid"><article><span>Today</span><h3>Fed speakers</h3><p>Rates - medium impact</p></article><article><span>Thu</span><h3>Initial claims</h3><p>Macro - medium impact</p></article><article><span>Fri</span><h3>PCE inflation</h3><p>Equities - high impact</p></article><article><span>Next week</span><h3>AI earnings basket</h3><p>NVDA, AMD, MU, AVGO</p></article></div></section>
+
+      <section class="module" data-module="news"><div class="module-head"><div><p class="eyebrow">News flow</p><h2>Static news desk</h2></div></div><div class="feed"><article><span>Markets</span><h3>Growth leadership firms while rates remain the main risk variable.</h3></article><article><span>Crypto</span><h3>Bitcoin holds above prior range as institutional flows remain constructive.</h3></article><article><span>Macro</span><h3>Inflation data may reset expectations for the next rate path.</h3></article></div></section>
+
+      <section class="module" data-module="ideas"><div class="module-head"><div><p class="eyebrow">Ideas</p><h2>Original research ideas</h2></div></div><div class="idea-grid"><article><b>Long</b><h3>NVDA continuation above breakout shelf</h3><p>Wait for volume confirmation before increasing exposure.</p></article><article><b class="short">Short</b><h3>DXY weakness below 98 support</h3><p>Macro sensitivity rises if the dollar loses its floor.</p></article><article><b>Watch</b><h3>BTC range acceptance near 120K</h3><p>Confirmation matters more than the first impulse.</p></article></div></section>
+
+      <section class="module" data-module="indicators"><div class="module-head"><div><p class="eyebrow">Indicators</p><h2>Indicators and strategies library</h2></div></div><div class="indicator-grid"><article><span>Indicator</span><h3>CrossPoint Trend Bands</h3><p>Static moving trend channel preview.</p></article><article><span>Strategy</span><h3>Momentum Pullback Model</h3><p>Entry/exit conditions shown as sample logic.</p></article><article><span>Library</span><h3>Risk Utility Kit</h3><p>Position sizing and exposure helpers for future backend.</p></article></div></section>
+
+      <section class="module" data-module="scriptlab"><div class="module-head"><div><p class="eyebrow">Script Lab</p><h2>Static scripting concept</h2></div><button data-run-script>Run preview</button></div><div class="script-grid"><pre><code>// CrossPoint Script preview
+symbol = "NVDA"
+trend = sma(close, 20) &gt; sma(close, 50)
+volume_ok = volume &gt; avg(volume, 30) * 1.3
+signal = trend and volume_ok ? "WATCH" : "WAIT"</code></pre><div class="console" data-script-output>Output: waiting for preview run.</div></div></section>
+
+      <section class="module" data-module="portfolio"><div class="module-head"><div><p class="eyebrow">Portfolio</p><h2>Portfolio tracker preview</h2></div></div><div class="portfolio"><div><span>Total value</span><strong>$248,640</strong><b>+1.04%</b></div><div><span>Risk budget</span><strong>62%</strong><b>Moderate</b></div><div><span>Largest exposure</span><strong>Technology</strong><b>38%</b></div><div><span>Cash</span><strong>$24,200</strong><b>9.7%</b></div></div></section>
+
+      <section class="module" data-module="options"><div class="module-head"><div><p class="eyebrow">Options</p><h2>Options chain preview</h2></div></div><div class="table-wrap"><table><thead><tr><th>Strike</th><th>Call bid</th><th>Call ask</th><th>IV</th><th>Put bid</th><th>Put ask</th></tr></thead><tbody><tr><td>180</td><td>7.20</td><td>7.45</td><td>42%</td><td>2.10</td><td>2.24</td></tr><tr><td>185</td><td>4.80</td><td>5.05</td><td>44%</td><td>3.70</td><td>3.95</td></tr><tr><td>190</td><td>2.95</td><td>3.12</td><td>46%</td><td>5.80</td><td>6.10</td></tr></tbody></table></div></section>
+
+      <section class="module" data-module="macro"><div class="module-head"><div><p class="eyebrow">Macro maps</p><h2>Macro dashboard</h2></div></div><div class="macro-grid"><article><span>US 10Y</span><strong>4.18%</strong><p>Rates pressure watch</p></article><article><span>Inflation</span><strong>2.9%</strong><p>PCE risk event</p></article><article><span>Dollar</span><strong>98.41</strong><p>Support test</p></article><article><span>Oil</span><strong>76.20</strong><p>Energy impulse</p></article></div></section>
+
+      <section class="module" data-module="brokers"><div class="module-head"><div><p class="eyebrow">Brokers</p><h2>Broker integration placeholder</h2></div></div><div class="integration-grid"><article><h3>Paper trading</h3><p>Static execution simulator placeholder.</p></article><article><h3>Broker connection</h3><p>Future OAuth and account linking area.</p></article><article><h3>Order ticket</h3><p>Disabled static ticket for future backend.</p></article></div></section>
+
+      <section class="module" data-module="widgets"><div class="module-head"><div><p class="eyebrow">Business tools</p><h2>Widgets and charting library placeholders</h2></div></div><div class="widget-grid"><article><h3>Embeddable market card</h3><p>Future script tag output for external sites.</p></article><article><h3>Chart library</h3><p>Reusable CrossPoint chart component placeholder.</p></article><article><h3>API status</h3><p>Static API dashboard for future uptime.</p></article></div></section>
+
+      <section class="module" data-module="plans"><div class="module-head"><div><p class="eyebrow">Plans</p><h2>Subscription plan preview</h2></div></div><div class="plans"><article><span>Starter</span><h3>$0</h3><p>Static charts, watchlists, market overview.</p></article><article class="featured"><span>Research</span><h3>$19</h3><p>Screeners, ideas, calendars, portfolio preview.</p></article><article><span>Professional</span><h3>$49</h3><p>Future alerts, API data, advanced portfolio tools.</p></article></div></section>
     </main>
-    <script src="./markets-app.js" defer></script>
-  </body>
+  </div>
+  <script src="./markets-app.js" defer></script>
+</body>
 </html>

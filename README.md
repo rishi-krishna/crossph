@@ -23,7 +23,7 @@ Open `index.html` directly, or serve the repository with any static file server.
 
 Hero images are stored in `images/` so the pages render locally and on GitHub Pages without depending on remote hotlinks. The current photography is sourced from Unsplash.
 
-CrossPoint Markets is static in this version and uses backend-ready HTML attributes for future API integration.
+CrossPoint Markets is static in this version and uses backend-ready HTML attributes for future API integration. The Markets App is a full static platform shell inspired by common market analytics categories; it does not copy TradingView code, brand assets, screenshots, or embedded widgets.
 
 ## GitHub Pages
 
