@@ -2,8 +2,11 @@ const platform = document.querySelector("[data-platform]");
 const sidebarToggle = document.querySelector("[data-sidebar-toggle]");
 const moduleButtons = document.querySelectorAll("[data-module-target]");
 const modules = document.querySelectorAll("[data-module]");
+const chartLayout = document.querySelector(".chart-layout");
+const toolsToggle = document.querySelector("[data-tools-toggle]");
 
 platform?.classList.add("sidebar-collapsed");
+chartLayout?.classList.add("tools-collapsed");
 moduleButtons.forEach((button) => {
   button.dataset.short = button.textContent.trim().split(/\s|\//)[0].slice(0, 3).toUpperCase();
 });
@@ -11,6 +14,11 @@ moduleButtons.forEach((button) => {
 sidebarToggle?.addEventListener("click", () => {
   const expanded = platform.classList.toggle("sidebar-collapsed") === false;
   sidebarToggle.setAttribute("aria-expanded", String(expanded));
+  resizeMarketChart();
+});
+toolsToggle?.addEventListener("click", () => {
+  const expanded = chartLayout.classList.toggle("tools-collapsed") === false;
+  toolsToggle.setAttribute("aria-expanded", String(expanded));
   resizeMarketChart();
 });
 
