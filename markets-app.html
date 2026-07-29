@@ -66,10 +66,26 @@
       </section>
 
       <section class="module" data-module="superchart">
-        <div class="module-head"><div><p class="eyebrow">Advanced chart workspace</p><h2>Static superchart preview</h2></div><div class="toolbar"><button>Compare</button><button>Indicators</button><button>Alerts</button><button>Replay</button></div></div>
+        <div class="module-head">
+          <div><p class="eyebrow">Interactive chart workspace</p><h2>Lightweight chart terminal</h2></div>
+          <div class="toolbar chart-toolbar" aria-label="Chart controls">
+            <button class="is-active" type="button" data-chart-type="candlestick">Candles</button>
+            <button type="button" data-chart-type="line">Line</button>
+            <button type="button" data-chart-type="area">Area</button>
+            <button type="button" data-chart-type="baseline">Baseline</button>
+            <button type="button" data-toggle-series="ma">MA</button>
+            <button type="button" data-toggle-series="compare">Compare</button>
+            <button type="button" data-chart-reset>Reset</button>
+          </div>
+        </div>
         <div class="chart-layout">
           <aside class="tool-rail"><button>+</button><button>/</button><button>%</button><button>Fib</button><button>Txt</button><button>R</button></aside>
-          <div class="big-chart"><div class="chart-title"><span data-chart-symbol>NVDA</span><strong data-chart-price>184.72</strong><b data-chart-change>+2.18%</b></div><svg viewBox="0 0 1000 430" preserveAspectRatio="none"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#40f0b0" stop-opacity=".24"/><stop offset="1" stop-color="#40f0b0" stop-opacity="0"/></linearGradient></defs><path class="area" d="M20 340 L100 320 L180 330 L260 250 L340 282 L420 212 L510 235 L590 160 L675 188 L750 120 L840 150 L970 82 L970 410 L20 410 Z"/><path class="line" d="M20 340 L100 320 L180 330 L260 250 L340 282 L420 212 L510 235 L590 160 L675 188 L750 120 L840 150 L970 82"/><g class="bars"><rect x="60" y="360" width="14" height="50"/><rect x="140" y="340" width="14" height="70"/><rect x="220" y="370" width="14" height="40"/><rect x="300" y="310" width="14" height="100"/><rect x="380" y="330" width="14" height="80"/><rect x="460" y="285" width="14" height="125"/><rect x="540" y="315" width="14" height="95"/><rect x="620" y="260" width="14" height="150"/><rect x="700" y="285" width="14" height="125"/><rect x="780" y="235" width="14" height="175"/><rect x="860" y="275" width="14" height="135"/></g></svg></div>
+          <div class="big-chart tv-chart-shell">
+            <div class="chart-title"><span data-chart-symbol>NVDA</span><strong data-chart-price>184.72</strong><b data-chart-change>+2.18%</b></div>
+            <div class="chart-badges"><span>OHLC</span><span>Volume</span><span>Crosshair</span><span>Zoom / pan</span><span>Static sample data</span></div><a class="chart-credit" href="https://www.tradingview.com/" target="_blank" rel="noopener">Charts powered by TradingView Lightweight Charts</a>
+            <div class="tv-chart" data-lightweight-chart role="img" aria-label="Interactive sample financial chart"></div>
+            <p class="chart-fallback" data-chart-fallback hidden>Chart library unavailable. Static data and platform modules still work.</p>
+          </div>
           <aside class="right-watch"><h3>Watchlist</h3><button class="symbol is-active" data-symbol="NVDA" data-price="184.72" data-change="+2.18%">NVDA <b>+2.18%</b></button><button class="symbol" data-symbol="AAPL" data-price="214.08" data-change="+0.66%">AAPL <b>+0.66%</b></button><button class="symbol neg" data-symbol="TSLA" data-price="312.40" data-change="-1.24%">TSLA <b>-1.24%</b></button><button class="symbol" data-symbol="BTC" data-price="118,240" data-change="+1.12%">BTC <b>+1.12%</b></button></aside>
         </div>
       </section>
@@ -127,6 +143,7 @@ signal = trend and volume_ok ? "WATCH" : "WAIT"</code></pre><div class="console"
       <section class="module" data-module="plans"><div class="module-head"><div><p class="eyebrow">Plans</p><h2>Subscription plan preview</h2></div></div><div class="plans"><article><span>Starter</span><h3>$0</h3><p>Static charts, watchlists, market overview.</p></article><article class="featured"><span>Research</span><h3>$19</h3><p>Screeners, ideas, calendars, portfolio preview.</p></article><article><span>Professional</span><h3>$49</h3><p>Future alerts, API data, advanced portfolio tools.</p></article></div></section>
     </main>
   </div>
+  <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js" defer></script>
   <script src="./markets-app.js" defer></script>
 </body>
 </html>

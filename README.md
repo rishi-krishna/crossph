@@ -37,3 +37,5 @@ The contact form does not store or transmit information to a server. It opens th
 
 
 CrossPoint Markets App currently includes static views for charts, watchlists, stock/ETF/bond/crypto-pair/script screeners, heatmaps, economic/earnings/dividend/IPO-style calendars, news, ideas, indicators, script lab, portfolio, options, macro maps, fundamental graphs, yield curves, market data, apps, community, broker/trading placeholders, widgets, and plans.
+
+The Markets App uses TradingView Lightweight Charts, an open-source charting library, for the interactive static chart surface. It does not use TradingView Advanced Charts, Charting Library, proprietary source code, or live market data.
